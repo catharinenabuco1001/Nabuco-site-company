@@ -22,7 +22,13 @@ export const pacPricing = {
 
 export type EstadoPromo = "promo" | "cheio";
 
-// Todos os textos de preço, por estado.
+// Totais parcelados: ficam aqui só como referência. NÃO são mostrados em
+// nenhum lugar do site (nenhum texto abaixo os usa).
+export const TOTAL_PARCELADO_PROMO = PARCELAS * PARCELA_PROMO; // R$ 362,28
+export const TOTAL_PARCELADO_CHEIO = PARCELAS * PARCELA_CHEIA; // R$ 434,28
+
+// Todos os textos de preço, por estado. O 12x vem primeiro (destaque) e o à
+// vista depois, menor mas legível.
 export function textosPreco(estado: EstadoPromo) {
   const promo = estado === "promo";
   const avista = promo ? PRECO_PROMO : PRECO_CHEIO;
@@ -32,12 +38,13 @@ export function textosPreco(estado: EstadoPromo) {
     avista: brl(avista),
     riscado: promo ? brl(PRECO_CHEIO) : null,
     parcelado,
-    total: `(${brl(PARCELAS * parcela)} no total)`,
-    curto: `${brl(avista)} à vista ou ${parcelado}`,
-    ouAvista: `ou ${brl(avista)} à vista`,
+    // "ou à vista por R$ 349,90"
+    ouAvista: `ou à vista por ${brl(avista)}`,
+    // Barra do celular: "12x de R$ 36,19" (negrito) + "· ou R$ 349,90 à vista".
+    avistaCurto: `· ou ${brl(avista)} à vista`,
     faq: promo
-      ? `Até 23h59 de hoje o PAC custa ${brl(PRECO_PROMO)} à vista ou ${PARCELAS}x de ${brl(PARCELA_PROMO)}. A partir de amanhã, ${brl(PRECO_CHEIO)} à vista ou ${PARCELAS}x de ${brl(PARCELA_CHEIA)}.`
-      : `O PAC custa ${brl(PRECO_CHEIO)} à vista ou ${PARCELAS}x de ${brl(PARCELA_CHEIA)}.`,
+      ? `Até 23h59 de hoje o PAC custa ${parcelado} no cartão ou ${brl(PRECO_PROMO)} à vista. A partir de amanhã, ${PARCELAS}x de ${brl(PARCELA_CHEIA)} no cartão ou ${brl(PRECO_CHEIO)} à vista.`
+      : `O PAC custa ${parcelado} no cartão ou ${brl(avista)} à vista.`,
   };
 }
 

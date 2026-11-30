@@ -785,11 +785,11 @@ export default function PacPage() {
           <ul className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
             {pacParents.map((item) => (
               <li key={item.title || "preco"} className="rounded-2xl border border-ink-900/10 bg-cream-50/60 p-6 sm:p-7">
-                <p className="font-serif text-xl text-ink-900 leading-snug">
-                  {item.preco ? <PacTextoPreco tipo="parcelado" /> : item.title}
+                <p className={item.preco ? "font-serif text-3xl font-bold text-ink-900 leading-tight" : "font-serif text-xl text-ink-900 leading-snug"}>
+
                 </p>
-                <p className="mt-2 pac-text text-ink-900/65">
-                  {item.preco ? <PacTextoPreco tipo="ouAvista" /> : item.desc}
+                <p className="mt-2 pac-text text-ink-900/75">
+
                 </p>
               </li>
             ))}
@@ -891,14 +891,9 @@ export default function PacPage() {
 
       {/* ------------------------------------------------------------ BARRA FIXA MOBILE */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-900/10 bg-cream/95 backdrop-blur-md lg:hidden">
-        <div className="flex items-center justify-between gap-4 px-5 py-3">
-          <div className="leading-tight">
-            <PacMobileBarPreco className="text-sm font-semibold text-ink-900" />
-            <PacNotice
-              className="block text-[11px] font-semibold text-plum-500"
-            />
-          </div>
-          <PacBuyButton className="px-6 py-3 text-xs">
+        <div className="flex flex-col items-stretch gap-2 px-5 py-3">
+          <PacMobileBarPreco className="text-center leading-tight text-ink-900" />
+          <PacBuyButton className="w-full px-6 py-2.5 text-xs">
             Garantir vaga
           </PacBuyButton>
         </div>

@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         </span>
       </div>
       {product.id === "pac" && (
-        <p className="mt-1 text-xs text-ink-900/60">
+        <p className="mt-1 text-[15px] text-ink-900/80">
           <PacTextoPreco tipo="ouAvista" />
         </p>
       )}

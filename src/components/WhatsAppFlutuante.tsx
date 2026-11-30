@@ -17,7 +17,7 @@ export function WhatsAppFlutuante() {
       aria-label="Falar com a Cathy no WhatsApp"
       title="Falar com a Cathy no WhatsApp"
       className={`fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/30 transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A24C] sm:right-6 ${
-        temBarraPac ? "bottom-24 lg:bottom-6" : "bottom-4 sm:bottom-6"
+        temBarraPac ? "bottom-32 lg:bottom-6" : "bottom-4 sm:bottom-6"
       }`}
     >
       <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7" fill="currentColor">

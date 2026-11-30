@@ -4,8 +4,9 @@ import { CTA } from "@/components/ui/CTA";
 import { PacNotice, useCtaUrl, usePromo } from "@/components/PacLaunch";
 import { pacOfferPrice, textosPreco } from "@/data/pac";
 
-// Bloco de preço do card "Recupere sua base…": 2 cartões com o preço do
-// momento (promo até 23h59 de quinta, cheio depois) e um único botão.
+// Bloco de preço do card "Recupere sua base…": o 12x em destaque, o à vista
+// menor logo abaixo (mínimo 15px, com contraste) e um único botão. O total
+// parcelado não aparece.
 export function PacOfertaPreco() {
   const href = useCtaUrl();
   const { estado } = usePromo();
@@ -13,33 +14,26 @@ export function PacOfertaPreco() {
 
   return (
     <div className="mt-10 border-t border-cream/15 pt-8 text-center">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-        {/* À vista: no celular fica em cima. */}
-        <div className="relative rounded-2xl border-2 border-[#C9A24C] p-5 pt-7">
-          {estado === "promo" && (
-            <span className="absolute -top-3 left-5 rounded-full bg-[#B3261E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
-              {pacOfferPrice.chip}
-            </span>
-          )}
-          <p className="text-xs font-semibold uppercase tracking-wide text-cream/70">À vista</p>
-          {t.riscado && (
-            <p className="mt-2 text-sm text-cream/70">
-              <s>de {t.riscado}</s>
-              <span className="sr-only"> por</span>
-            </p>
-          )}
-          <p className={`${t.riscado ? "" : "mt-2 "}font-serif text-4xl sm:text-[2.6rem] leading-none text-cream`}>
-            {t.avista}
-          </p>
-        </div>
-        {/* Parcelado. */}
-        <div className="rounded-2xl border border-cream/20 p-5 pt-7">
-          <p className="text-xs font-semibold uppercase tracking-wide text-cream/70">Parcelado</p>
-          <p className="mt-2 font-serif text-2xl sm:text-3xl leading-tight text-cream">{t.parcelado}</p>
-          <p className="mt-2 text-xs text-cream/70">{t.total}</p>
-        </div>
-      </div>
-      <p className="mt-5 text-xs text-cream/70">{pacOfferPrice.access}</p>
+      {estado === "promo" && (
+        <span className="mb-4 inline-block rounded-full bg-[#B3261E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+          {pacOfferPrice.chip}
+        </span>
+      )}
+      <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+        <span className="font-serif text-[44px] font-bold leading-none text-cream sm:text-[56px]">
+          {t.parcelado}
+        </span>
+        <span className="text-base font-semibold text-cream/80">no cartão</span>
+      </p>
+      <p className="mt-3 text-[15px] leading-snug text-cream/80 sm:text-base">
+        {t.riscado && (
+          <>
+            <s>{t.riscado}</s>{" "}
+          </>
+        )}
+        {t.ouAvista}
+      </p>
+      <p className="mt-5 text-[15px] text-cream/80">{pacOfferPrice.access}</p>
 
       <CTA
         href={href}
@@ -54,10 +48,17 @@ export function PacOfertaPreco() {
   );
 }
 
-// Preço da barra fixa do celular.
+// Preço da barra fixa do celular, numa linha: "12x de R$ 36,19" em negrito e
+// maior, depois "· ou R$ 349,90 à vista".
 export function PacMobileBarPreco({ className }: { className?: string }) {
   const { estado } = usePromo();
-  return <p className={className}>{textosPreco(estado).curto}</p>;
+  const t = textosPreco(estado);
+  return (
+    <p className={className}>
+      <strong className="text-base font-bold">{t.parcelado}</strong>{" "}
+      <span className="text-[15px] font-medium">{t.avistaCurto}</span>
+    </p>
+  );
 }
 
 // Qualquer texto de preço solto (bloco dos pais, FAQ, card de /produtos).
