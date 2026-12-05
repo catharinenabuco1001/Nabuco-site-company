@@ -21,6 +21,7 @@ import {
 } from "@/data/pac";
 import { PacBuyButton, PacNotice } from "@/components/PacLaunch";
 import { PacForWhom } from "@/components/PacForWhom";
+import { TrilhaPac } from "@/components/TrilhaPac";
 import { PacPromoBanner, PacPromoBola } from "@/components/PacPromo";
 import { PacSecao } from "@/components/PacSecao";
 import {
@@ -417,8 +418,15 @@ export default function PacPage() {
         </PacSecao>
       )}
 
+      {/* ------------------------------------------------------------ TRILHA DO PAC */}
+      <PacSecao tema="branco" anterior="creme" id="trilha" className="scroll-mt-24 py-16 sm:py-20">
+        <Container>
+          <TrilhaPac />
+        </Container>
+      </PacSecao>
+
       {/* ------------------------------------------------------------ ERROS */}
-      <PacSecao tema="branco" anterior="creme" className="py-20 sm:py-28 border-t border-ink-900/10">
+      <PacSecao tema="creme" anterior="branco" className="py-20 sm:py-28 border-t border-ink-900/10">
         <Container>
           <div className="max-w-2xl">
             <Eyebrow>Seja honesto</Eyebrow>
