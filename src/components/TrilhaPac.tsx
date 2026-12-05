@@ -11,7 +11,7 @@ import { PacBuyButton } from "@/components/PacLaunch";
 // REVISAO = true mostra os avisos amarelos de "confirmar antes de publicar".
 // Depois que a Cathy confirmar tudo (autorizações, número de aulas, nome do
 // simulado etc.), troque pra false e eles somem de uma vez.
-const REVISAO = true;
+const REVISAO = false;
 
 const img = (file: string) => `/images/pac/trilha/${file}`;
 
